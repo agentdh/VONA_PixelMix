@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VONA PixelMix 최신 사용 가이드</title>
+<title>VONA PixelMix v1.0.3_24 사용 가이드</title>
 <style>
   :root {
     --bg: #040B14;
@@ -73,6 +73,7 @@
   .hero-label { font-family: var(--font-mono); font-size: 10px; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: var(--indigo); margin-bottom: 12px; }
   .hero h1 { font-family: var(--font-mono); font-size: 32px; font-weight: 900; color: #fff; letter-spacing: -0.8px; line-height: 1.15; }
   .hero p { color: #94A3B8; font-size: 14px; margin-top: 10px; margin-bottom: 0; max-width: 720px; }
+  .hero a { color: var(--sky); text-underline-offset: 3px; }
   .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
   .card-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
   .card p { margin-bottom: 0; font-size: 13px; }
@@ -144,7 +145,7 @@
 <nav class="sidebar">
   <div class="sidebar-logo">
     <h1>PixelMix</h1>
-    <span>최신 사용 가이드</span>
+    <span>v1.0.3_24 사용 가이드</span>
   </div>
   <div class="nav-section">
     <div class="nav-label">시작하기</div>
@@ -164,7 +165,7 @@
     <div class="nav-label">참고</div>
     <a class="nav-item" href="#lock"><span class="nav-icon">🔒</span>잠금 상태</a>
     <a class="nav-item" href="#save-load"><span class="nav-icon">💾</span>저장/불러오기</a>
-    <a class="nav-item" href="#hotkeys"><span class="nav-icon">⌨️</span>단축키</a>
+    <a class="nav-item" href="#hotkeys"><span class="nav-icon">⌨️</span>단축키와 조작</a>
     <a class="nav-item" href="#practice"><span class="nav-icon">✅</span>따라하기</a>
   </div>
 </nav>
@@ -173,70 +174,70 @@
   <div class="hero">
     <div class="hero-label">Minecraft Skin PixelMix</div>
     <h1>VONA PixelMix 튜토리얼</h1>
-    <p>처음 쓰는 사람도 슬롯, 에셋, 제작실, 조립, 명암의 역할을 빠르게 이해할 수 있도록 최신 버전 기준으로 정리했습니다. 설명은 내부 코드가 아니라 화면 구성과 작업 논리 중심으로 안내합니다.</p>
+    <p><a href="https://github.com/agentdh/VONA_PixelMix_snapshot/releases/tag/v1.0.3_24">스냅숏 v1.0.3_24</a> 기준입니다. 제작실에서 프리셋을 편집하고 조립 탭에서 스킨으로 조합하는 순서대로 안내합니다. 정식판에서는 일부 버튼의 위치와 동작이 다를 수 있습니다.</p>
   </div>
 
   <section class="section" id="overview">
-    <div class="section-title">프로그램 개요 <span class="badge">v1.0.3_13 Snapshot</span></div>
+    <div class="section-title">프로그램 개요 <span class="badge">v1.0.3_24 Snapshot</span></div>
     <p class="section-desc">PixelMix는 마인크래프트 스킨을 한 장의 그림으로만 다루지 않고, 슬롯과 에셋, 레이어, 명암 설정으로 나누어 조립하는 제작 도구입니다.</p>
     <div class="grid-3">
       <div class="card"><div class="card-title">🎯 슬롯</div><p>악세서리, 상의, 피부처럼 스킨을 구성하는 위치입니다. 슬롯 순서가 최종 조립 순서에 영향을 줍니다.</p></div>
       <div class="card"><div class="card-title">📦 에셋</div><p>슬롯 안에 저장되는 후보 이미지입니다. 제작실에서 레이어 구조로 만들고 에셋 관리에 저장합니다.</p></div>
       <div class="card"><div class="card-title">🧩 조립 스킨</div><p>여러 슬롯에서 선택한 에셋을 합친 결과입니다. PNG로 저장하거나 .skinproj로 보관할 수 있습니다.</p></div>
     </div>
-    <div class="callout info"><span class="callout-icon">📌</span><div class="callout-content"><strong>기본 슬롯 순서</strong>최신 기준 기본 순서는 악세서리 → 세트의상 → 상의 → 하의 → 신발 → 머리카락 → 얼굴 → 피부입니다. 하의, 신발, 머리카락, 얼굴은 Wide와 Slim에서 공유 슬롯으로 시작합니다.</div></div>
+    <div class="callout info"><span class="callout-icon">📌</span><div class="callout-content"><strong>기본 슬롯 순서</strong>기본 슬롯 순서는 악세서리 → 세트의상 → 상의 → 하의 → 신발 → 머리카락 → 얼굴 → 피부입니다. 하의, 신발, 머리카락, 얼굴은 Wide와 Slim에서 공유 슬롯으로 시작합니다.</div></div>
   </section>
 
   <section class="section" id="flow">
     <div class="section-title">기본 작업 흐름</div>
-    <p class="section-desc">처음에는 제작실에서 에셋을 만들고, 에셋 관리에 저장한 뒤, 조립 탭에서 슬롯별로 선택해 최종 스킨을 만드는 흐름을 추천합니다.</p>
+    <p class="section-desc">프리셋은 슬롯에 넣어 재사용하는 에셋입니다. 제작실에서 프리셋을 편집해 저장하고, 조립 탭에서 슬롯마다 사용할 프리셋을 골라 스킨을 만듭니다.</p>
     <div class="flow">
-      <div class="flow-box">🎨 제작실에서 에셋 편집</div><div class="flow-arrow">→</div>
-      <div class="flow-box">📦 에셋 관리에 저장</div><div class="flow-arrow">→</div>
-      <div class="flow-box">↕️ 슬롯 순서 확인</div><div class="flow-arrow">→</div>
-      <div class="flow-box">🧩 조립 탭에서 선택</div><div class="flow-arrow">→</div>
-      <div class="flow-box">🌗 명암 적용</div><div class="flow-arrow">→</div>
-      <div class="flow-box">💾 PNG 또는 .skinproj 내보내기</div>
+      <div class="flow-box">제작실에서 프리셋 열기</div><div class="flow-arrow">→</div>
+      <div class="flow-box">편집하고 Ctrl+S</div><div class="flow-arrow">→</div>
+      <div class="flow-box">조립에서 슬롯별 프리셋 선택</div><div class="flow-arrow">→</div>
+      <div class="flow-box">색상과 겹침 조정</div><div class="flow-arrow">→</div>
+      <div class="flow-box">스킨 저장하기</div>
     </div>
+    <p>마인크래프트에 적용할 이미지는 <strong>PNG 저장</strong>으로 받습니다. 작업을 다른 곳에서 열려면 <strong>.skinproj</strong>를 내보냅니다.</p>
   </section>
 
   <section class="section" id="assembly">
     <div class="section-title"><span class="tab-badge tab-assembly">🧩 조립</span> 조립 탭</div>
-    <p class="section-desc">조립 탭은 슬롯별 에셋을 선택하고, 3D 미리보기와 최종 저장을 확인하는 중심 화면입니다.</p>
+    <p class="section-desc">왼쪽 상단의 <strong>프로젝트</strong>에서 <strong>새 스킨</strong>을 누르거나, 옆의 <strong>저장된 스킨</strong>에서 작업할 스킨을 고릅니다. 두 영역 아래에 슬롯과 프리셋이 나옵니다.</p>
     <div class="grid-2">
-      <div class="card"><div class="card-title">📂 프로젝트 패널</div><p>새 조립 스킨 이름을 정하고, 현재 조합을 PNG 또는 .skinproj로 내보냅니다. 저장된 스킨 목록도 이 영역에서 관리합니다.</p></div>
-      <div class="card"><div class="card-title">🎯 슬롯 선택</div><p>현재 선택된 슬롯에 들어갈 에셋을 고릅니다. 공유 슬롯은 Wide와 Slim 선택이 함께 유지됩니다.</p></div>
-      <div class="card"><div class="card-title">🖼️ 미리보기</div><p>선택한 에셋들이 순서대로 합쳐진 결과를 2D와 3D로 확인합니다. Wide와 Slim 모델을 바꾸며 확인할 수 있습니다.</p></div>
-      <div class="card"><div class="card-title">🌗 명암 레이어 설정</div><p>활성화한 명암 파일을 최종 조립 스킨 위에 겹쳐 보정합니다. 명암 색상은 조립 스킨 색을 바탕으로 만들어집니다.</p></div>
+      <div class="card"><div class="card-title">🎯 슬롯과 프리셋</div><p>가로로 나열된 슬롯에서 부위를 선택한 뒤 원하는 프리셋을 고릅니다. Wide와 Slim 모델을 바꿔 확인할 수 있으며, 공유 슬롯은 두 모델의 선택이 함께 유지됩니다.</p></div>
+      <div class="card"><div class="card-title">🖼️ 2D·3D 미리보기</div><p>선택한 프리셋이 합쳐진 결과를 2D와 3D로 확인합니다. 피부처럼 바탕이 되는 슬롯부터 채운 뒤 머리카락이나 의상을 골라 보세요.</p></div>
+      <div class="card"><div class="card-title">🎨 레이어 설정</div><p>고른 프리셋의 색상 그룹과 겹침 레이어를 조정합니다. 변경은 현재 조합 스킨에 적용됩니다. 같은 프리셋을 사용하는 다른 스킨과 원본 프리셋은 각자의 값을 유지합니다.</p></div>
+      <div class="card"><div class="card-title">💾 저장하기</div><p><kbd>Ctrl</kbd> + <kbd>S</kbd> 또는 <strong>저장하기</strong>로 현재 조합을 저장합니다. 저장 전에는 스킨 목록에 <strong>미저장</strong>이 표시됩니다.</p></div>
     </div>
-    <h3>조립 탭 저장 방식</h3>
-    <p>조립 탭에서 저장한 .skinproj는 조립 탭 전용 정보를 함께 담습니다. 다시 조립 탭에서 불러오면 슬롯 선택 상태 그대로 복원되고, 제작실에서 불러오면 슬롯 합성 결과가 편집 가능한 레이어 구조로 변환됩니다. 이때 명암 관련 구조는 제작실 레이어에서는 제외됩니다.</p>
-    <div class="callout warning"><span class="callout-icon">⚠️</span><div class="callout-content"><strong>조립 탭 전용 파일 확인</strong>조립 탭에서 저장한 .skinproj가 아닌 파일을 조립 탭에 불러오면 경고가 표시되고 불러오기가 중단됩니다.</div></div>
+    <h3>조립 프로젝트 내보내기</h3>
+    <p>프로젝트의 <strong>.skinproj</strong> 버튼은 조립용 파일을 내보냅니다. 조립에서 다시 열면 슬롯 선택을 복원합니다. 제작실에서 열면 편집 가능한 픽셀 레이어로 변환되며 명암 설정은 제작실의 레이어 구조에 포함되지 않습니다.</p>
+    <div class="callout warning"><span class="callout-icon">⚠️</span><div class="callout-content"><strong>조립용 파일 열기</strong>조립 탭에서 불러올 때는 조립에서 내보낸 .skinproj를 선택합니다.</div></div>
   </section>
 
   <section class="section" id="studio">
     <div class="section-title"><span class="tab-badge tab-studio">🎨 제작실</span> 제작실 탭</div>
-    <p class="section-desc">제작실은 에셋을 직접 편집하는 공간입니다. 에셋관리에서 에셋을 선택해야 레이어와 도구 조작이 열리며, 선택 전에는 저장 버튼이 비활성화되고 편집 도구도 잠깁니다.</p>
+    <p class="section-desc">제작실은 픽셀과 레이어를 편집하는 곳입니다. 왼쪽 <strong>에셋관리</strong>에서 프리셋을 열거나 <strong>저장 · 파일</strong>에서 .skinproj를 불러옵니다. 작업이 열리면 편집 도구를 사용할 수 있습니다.</p>
     <div class="grid-2">
-      <div class="card"><div class="card-title">📦 에셋관리 / 저장</div><p>에셋관리 버튼으로 라이브러리 창을 열고 수정할 에셋을 선택합니다. 저장 버튼은 선택된 에셋을 덮어씌웁니다.</p></div>
-      <div class="card"><div class="card-title">🗺️ 전개도 패널</div><p>스킨 전개도를 픽셀 단위로 편집합니다. 휠 또는 우클릭 드래그로 화면을 이동하고, 손을 떼면 이동 상태가 끝납니다.</p></div>
-      <div class="card"><div class="card-title">👤 3D 프리뷰</div><p>현재 레이어 조합이 실제 캐릭터 모델에서 어떻게 보이는지 확인합니다. 모델과 보이는 부위를 바꿀 수 있습니다.</p></div>
-      <div class="card"><div class="card-title">🧱 레이어 목록</div><p>레이어 추가, 폴더 추가, 표시/숨김, 클리핑, ADV 보정, 편집, 지우기를 관리합니다. 편집과 ADV 사이에는 🗑️ 지우기 버튼이 있습니다.</p></div>
-      <div class="card"><div class="card-title">🧩 패턴 제작</div><p>선택 레이어에서 반복 패턴을 만들고 적용합니다. 반복 개수, 간격, 회전 등으로 타일 배치를 조정합니다.</p></div>
-      <div class="card"><div class="card-title">🎚️ 레이아웃 조정</div><p>패널의 최상단 헤더를 잡고 드래그하면 패널을 이동할 수 있습니다. 바 조작과 색상환 조작은 해당 조작만 수행되도록 분리되어 있습니다.</p></div>
+      <div class="card"><div class="card-title">📦 에셋관리와 파일 작업</div><p>에셋관리 머리글의 화살표로 바로 아래 목록을 열고 접습니다. 아래의 <strong>저장 · 파일</strong>에서 열린 프리셋 저장, .skinproj 내보내기·불러오기, PNG 저장을 할 수 있습니다.</p></div>
+      <div class="card"><div class="card-title">🗺️ 2D 전개도</div><p>펼친 스킨을 픽셀 단위로 편집합니다. 휠을 굴려 확대·축소하고, 휠 버튼이나 오른쪽 버튼을 누른 채 끌어 화면을 옮깁니다.</p></div>
+      <div class="card"><div class="card-title">👤 3D 그리기</div><p>3D 창에서 <strong>3D 그리기</strong>로 전환하면 모델 위에 직접 편집할 수 있습니다. 이 모드에서 왼쪽 버튼으로 그리고 오른쪽 버튼을 눌러 회전합니다. 편집할 표면은 <strong>기본</strong>, <strong>외부</strong>, <strong>자동</strong>에서 고릅니다.</p></div>
+      <div class="card"><div class="card-title">🧱 레이어와 패턴</div><p>레이어 목록에서 표시, 잠금, 폴더, 클리핑과 보정을 관리합니다. 패턴 제작에서는 선택한 레이어로 반복 패턴을 만들고 배치를 조절합니다.</p></div>
     </div>
-    <div class="callout tip"><span class="callout-icon">💡</span><div class="callout-content"><strong>재실행 후 제작실 상태</strong>프로그램을 다시 열면 제작실은 에셋 미선택 상태로 시작합니다. 에셋을 고르기 전에는 연필, 영역 채우기, 레이어 추가/삭제, 효과 변경 같은 조작을 할 수 없습니다.</div></div>
+    <div class="callout tip"><span class="callout-icon">💡</span><div class="callout-content"><strong>그리기 전에 결과 확인</strong>2D나 3D에 도구를 올리면 그 위치에 적용될 색과 투명도가 표시됩니다. 지우개는 실제로 지워질 범위만큼 아래 레이어나 투명 영역을 보여줍니다.</div></div>
+    <p>재실행 시 마지막으로 열었던 저장된 프리셋을 복원할 수 있습니다. 열린 작업이 없는 경우 프리셋을 선택하거나 작업 파일을 불러오면 됩니다.</p>
   </section>
 
   <section class="section" id="asset">
-    <div class="section-title"><span class="tab-badge tab-library">📦 에셋 관리</span> 에셋 관리 창</div>
-    <p class="section-desc">에셋 관리는 독립 탭이 아니라 제작실에서 여는 관리 창입니다. 슬롯, 폴더, 프리셋을 관리하고 선택한 에셋을 제작실로 불러옵니다.</p>
+    <div class="section-title"><span class="tab-badge tab-library">📦 에셋 관리</span> 에셋관리 패널</div>
+    <p class="section-desc">제작실 왼쪽 목록의 맨 위에서 <strong>Steve (Wide)</strong> 또는 <strong>Alex (Slim)</strong>을 고릅니다. 폴더와 슬롯을 펼치면 해당 모델의 프리셋이 보입니다.</p>
     <div class="grid-2">
-      <div class="card"><div class="card-title">📁 슬롯 관리</div><p>폴더와 슬롯을 만들고 이름, 아이콘, 위치를 조정합니다. 잠금 상태에서는 폴더와 슬롯 생성이 제한됩니다.</p></div>
-      <div class="card"><div class="card-title">➕ 새 프리셋 추가</div><p>빈 레이어 1개를 가진 새 프리셋을 만듭니다. 이름과 대상 모델을 정한 뒤 저장하면 해당 슬롯에 추가됩니다.</p></div>
-      <div class="card"><div class="card-title">📥 불러오기</div><p>PNG, JSON, .skinproj를 가져올 수 있습니다. PNG는 단일 레이어 에셋으로, 제작실 파일은 레이어 구조 그대로, 조립 파일은 슬롯 합성 구조를 레이어로 변환해 가져옵니다.</p></div>
-      <div class="card"><div class="card-title">🖱️ 선택과 편집</div><p>에셋을 클릭하면 미리보기와 편집 패널이 열립니다. 제작실로 불러오기를 누르면 해당 에셋이 제작실에서 수정 가능한 상태가 됩니다.</p></div>
+      <div class="card"><div class="card-title">🖱️ 프리셋 열기</div><p>프리셋 이름을 누르면 제작실에 바로 열립니다. 행 오른쪽의 편집 버튼으로 이름, 모델, 레이어 등 상세 정보를 수정할 수 있습니다.</p></div>
+      <div class="card"><div class="card-title">➕ 새 프리셋 추가</div><p>프리셋을 넣을 슬롯을 선택한 뒤 <strong>새 프리셋 추가</strong>를 누릅니다. 빈 레이어 1개로 시작하며, 이름과 모델을 확인한 후 저장합니다.</p></div>
+      <div class="card"><div class="card-title">📥 불러오기</div><p>PNG, JSON, .skinproj를 선택한 슬롯에 가져올 수 있습니다. PNG는 단일 레이어로 열리고, 제작실 .skinproj는 레이어 구조를 가져옵니다. 조립 .skinproj는 편집용 레이어로 변환됩니다.</p></div>
+      <div class="card"><div class="card-title">📁 슬롯 관리</div><p>폴더와 슬롯의 이름, 아이콘, 위치를 관리합니다. 잠금 상태에서 새 폴더나 슬롯을 만들려 하면 잠금 설정이 열립니다.</p></div>
     </div>
+    <p>프리셋의 <strong>미저장</strong> 표시를 확인하세요. 다른 프리셋을 열었다 돌아와도 앱을 사용하는 동안 변경이 남아 있습니다. 제작실에서 열린 프리셋은 <kbd>Ctrl</kbd> + <kbd>S</kbd>로, 상세 편집 화면에서는 <strong>저장하기</strong>로 반영합니다.</p>
   </section>
 
   <section class="section" id="priority">
@@ -250,6 +251,15 @@
         <tr><td>폴더/슬롯 관리</td><td>슬롯을 폴더로 묶거나 이름, 아이콘, 위치를 정리합니다.</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section class="section" id="colorgroup">
+    <div class="section-title">색상 그룹 편집</div>
+    <ol class="steps">
+      <li><p>조립 탭에서 작업할 스킨을 열고 슬롯의 프리셋을 선택합니다.</p></li>
+      <li><p>프리셋 아래의 <strong>레이어 설정</strong>에서 <strong>색상 그룹</strong>을 누릅니다. 색조, 채도, 명도와 발광·오버레이·곱하기 색을 조절하고, 팔레트 치환에서 특정 색을 다른 색으로 바꿀 수 있습니다.</p></li>
+      <li><p>조립 스킨의 미리보기를 확인하고 <strong>저장하기</strong>를 누릅니다. 수치 슬라이더를 더블클릭하면 해당 값이 기본값으로 돌아갑니다.</p></li>
+    </ol>
   </section>
 
   <section class="section" id="shading">
@@ -266,7 +276,7 @@
 
   <section class="section" id="lock">
     <div class="section-title">잠금 상태와 정규 상태</div>
-    <p class="section-desc">처음 설치하면 프로그램 제목은 PIXELMIX(beta)로 표시됩니다. 설정 탭의 잠금 메뉴에서 비밀번호를 입력하면 PIXELMIX 상태로 바뀌고, 재실행 후에도 유지됩니다.</p>
+    <p class="section-desc">잠금 상태에서는 화면 상단에 잠금 표시가 있습니다. <strong>설정 → 잠금</strong>을 열면 비밀번호 입력칸에 커서가 놓입니다. 비밀번호를 입력하고 <strong>잠금해제</strong>를 누르거나 <kbd>Enter</kbd>를 누릅니다. 해제 상태는 재실행 후에도 유지되고, <strong>다시 잠그기</strong>를 누르면 제한이 돌아옵니다.</p>
     <table class="mini-table">
       <thead><tr><th>잠금 대상</th><th>잠금 상태 동작</th></tr></thead>
       <tbody>
@@ -275,32 +285,36 @@
         <tr><td>명암 탭</td><td>탭 전체가 잠기며 프로그램 안에서 명암 파일 추가, 교체, 제거를 할 수 없습니다.</td></tr>
         <tr><td>조립 명암</td><td>명도와 휘도는 100%로 고정됩니다.</td></tr>
         <tr><td>제작실 레이어</td><td>최대 5개까지만 사용할 수 있습니다.</td></tr>
-        <tr><td>조립 저장</td><td>잠금 상태에서는 슬롯별 구조가 아니라 하나의 합성 레이어처럼 저장됩니다.</td></tr>
+        <tr><td>조립 저장</td><td>잠금 상태에서는 조립 파일에 들어가는 편집용 이미지 레이어가 한 장으로 합쳐집니다.</td></tr>
       </tbody>
     </table>
-      </section>
+  </section>
 
   <section class="section" id="save-load">
     <div class="section-title">저장과 불러오기</div>
-    <p class="section-desc">PixelMix는 목적에 따라 PNG와 .skinproj를 나누어 사용합니다. .skinproj 표기는 최신 기준으로 소문자를 사용합니다.</p>
+    <p class="section-desc"><kbd>Ctrl</kbd> + <kbd>S</kbd>는 현재 작업을 앱의 스킨 목록이나 에셋 목록에 직접 반영합니다. PNG와 .skinproj를 내보내면 별도 파일을 얻을 수 있습니다.</p>
     <table class="mini-table">
-      <thead><tr><th>파일</th><th>사용 위치</th><th>내용</th></tr></thead>
+      <thead><tr><th>조작</th><th>사용 위치와 결과</th></tr></thead>
       <tbody>
-        <tr><td>PNG</td><td>조립 / 제작실 / 에셋 관리</td><td>최종 이미지 또는 단일 레이어 이미지입니다.</td></tr>
-        <tr><td>제작실 .skinproj</td><td>제작실</td><td>레이어, 패턴, 보정, 제작실 설정을 포함한 편집용 프로젝트입니다.</td></tr>
-        <tr><td>조립 .skinproj</td><td>조립 탭</td><td>슬롯 선택 구조, 순서, 공유, 명암 설정을 포함한 조립용 프로젝트입니다.</td></tr>
-        <tr><td>JSON</td><td>호환용</td><td>기존 파일을 불러오기 위한 호환 형식입니다. 최신 작업은 .skinproj를 권장합니다.</td></tr>
+        <tr><td>저장하기 / Ctrl+S</td><td>조립 탭에서 현재 조합을 <strong>저장된 스킨</strong>에 반영합니다.</td></tr>
+        <tr><td>저장 / Ctrl+S</td><td>제작실에서 현재 열린 프리셋에 프리셋 이름과 레이어 변경을 반영합니다.</td></tr>
+        <tr><td>PNG 저장</td><td>완성된 스킨 이미지를 내보냅니다. 에셋관리에서는 PNG를 단일 레이어로 가져올 수 있습니다.</td></tr>
+        <tr><td>제작실 .skinproj</td><td>제작실 작업의 레이어, 패턴, 보정과 편집 설정을 파일에 담습니다.</td></tr>
+        <tr><td>조립 .skinproj</td><td>조립의 슬롯 선택, 순서, 공유, 색상과 명암 설정을 파일에 담습니다.</td></tr>
+        <tr><td>JSON 불러오기</td><td>기존 작업 파일과의 호환을 위해 사용합니다.</td></tr>
       </tbody>
     </table>
+    <div class="callout warning"><span class="callout-icon">⚠️</span><div class="callout-content"><strong>미저장 항목이 있는 상태로 종료</strong>저장하지 않은 스킨과 프리셋은 다른 작업을 열었다 돌아와도 현재 실행 중에는 유지됩니다. 앱을 닫을 때는 경고창에 항목이 표시됩니다. 프리셋은 모델·슬롯·이름으로, 조합 스킨은 스킨 이름으로 확인합니다. 작업을 유지하려면 닫기를 취소하고 각 항목을 저장합니다.</div></div>
     <div class="callout tip"><span class="callout-icon">📎</span><div class="callout-content"><strong>없는 슬롯 자동 추가</strong>조립 파일을 불러올 때 사용된 슬롯이 현재 목록에 없다면, 필요한 슬롯을 가장 하단에 자동으로 추가합니다.</div></div>
   </section>
 
   <section class="section" id="hotkeys">
-    <div class="section-title">단축키</div>
+    <div class="section-title">단축키와 조작</div>
     <p class="section-desc">설정의 단축키 탭에서 대부분의 키를 바꿀 수 있습니다. 아래는 기본값입니다.</p>
     <div class="tool-grid">
+      <div class="tool-item"><span class="icon">💾</span><div class="name">현재 스킨 또는 프리셋 저장</div><div class="key"><kbd>Ctrl</kbd> + <kbd>S</kbd></div></div>
       <div class="tool-item"><span class="icon">↩</span><div class="name">실행 취소</div><div class="key"><kbd>Ctrl</kbd> + <kbd>Z</kbd></div></div>
-      <div class="tool-item"><span class="icon">↪</span><div class="name">다시 실행</div><div class="key"><kbd>Ctrl</kbd> + <kbd>Y</kbd></div></div>
+      <div class="tool-item"><span class="icon">↪</span><div class="name">다시 실행</div><div class="key"><kbd>Ctrl</kbd> + <kbd>Y</kbd> 또는 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></div></div>
       <div class="tool-item"><span class="icon">🖊️</span><div class="name">연필</div><div class="key"><kbd>Q</kbd></div></div>
       <div class="tool-item"><span class="icon">🧽</span><div class="name">지우개</div><div class="key"><kbd>W</kbd></div></div>
       <div class="tool-item"><span class="icon">📏</span><div class="name">직선</div><div class="key"><kbd>E</kbd></div></div>
@@ -312,25 +326,24 @@
       <div class="tool-item"><span class="icon">＋</span><div class="name">브러시 크게</div><div class="key"><kbd>2</kbd></div></div>
       <div class="tool-item"><span class="icon">🧽</span><div class="name">지우개 토글</div><div class="key"><kbd>X</kbd></div></div>
     </div>
-    <div class="callout info"><span class="callout-icon">🖱️</span><div class="callout-content"><strong>마우스 조작</strong>휠은 확대/축소, 휠 드래그와 우클릭 드래그는 화면 이동입니다. Ctrl을 누른 상태에서 일부 채우기 조작은 면 단위 잠금 또는 미리보기에 사용됩니다.</div></div>
+    <div class="callout info"><span class="callout-icon">🖱️</span><div class="callout-content"><strong>한 면에만 그리기</strong>제작실에서 마우스를 스킨 위에 올리고 <kbd>Ctrl</kbd>을 누르면 그 위치의 면이 2D와 3D에 표시됩니다. 누른 상태로 그리기 시작하면 시작한 면 안에서만 편집됩니다. 계속 제한하려면 도구 모음의 <strong>면 제한</strong>을 켭니다.</div></div>
+    <p>제작실에서 <kbd>Ctrl</kbd> + 우클릭으로 픽셀 색을 찍을 수 있습니다. 수치 슬라이더는 더블클릭으로 기본값을 복원합니다.</p>
+    <h3>모션 줄이기</h3>
+    <p><strong>설정 → 테마 → 모션 줄이기</strong>를 켜면 탭 전환, 패널 닫기, 목록과 선택 시의 화면 애니메이션을 줄일 수 있습니다.</p>
   </section>
 
   <section class="section" id="practice">
-    <div class="section-title">따라하기 체크리스트</div>
-    <p class="section-desc">아래 순서대로 한 번만 따라 하면 PixelMix의 전체 흐름을 거의 다 써볼 수 있습니다.</p>
+    <div class="section-title">처음 스킨 만들기</div>
     <ol class="steps">
-      <li><p><strong>설정에서 잠금 상태를 확인합니다.</strong> 필요한 경우 잠금 메뉴에서 비밀번호를 입력해 정규 상태로 전환합니다.</p></li>
-      <li><p><strong>제작실로 이동합니다.</strong> 에셋관리 버튼을 눌러 수정할 에셋을 선택합니다. 선택 전에는 저장 버튼과 편집 조작이 잠긴 상태입니다.</p></li>
-      <li><p><strong>레이어를 편집합니다.</strong> 연필, 영역 채우기, 도장, 패턴 제작을 써보고 레이어 목록의 편집, 지우기, ADV 버튼을 확인합니다.</p></li>
-      <li><p><strong>저장 버튼을 누릅니다.</strong> 선택한 에셋을 덮어씌웁니다. 별도 프로젝트로 보관하고 싶으면 .skinproj 내보내기를 사용합니다.</p></li>
-      <li><p><strong>조립 탭에서 슬롯별 에셋을 고릅니다.</strong> 3D 프리뷰를 보면서 필요한 슬롯을 채웁니다.</p></li>
-      <li><p><strong>명암을 적용합니다.</strong> 명암 파일을 활성화하고 색조, 채도, 명도, 휘도, 불투명도와 효과를 조절합니다.</p></li>
-      <li><p><strong>최종 파일을 저장합니다.</strong> 바로 사용할 스킨은 PNG로, 다시 편집할 조립 상태는 .skinproj로 내보냅니다.</p></li>
+      <li><p><strong>프리셋을 엽니다.</strong> 제작실 왼쪽 <strong>에셋관리</strong>를 펼치고, Steve 또는 Alex를 고른 뒤 슬롯의 프리셋을 누릅니다. 목록이 비어 있으면 <strong>새 프리셋 추가</strong>로 시작합니다.</p></li>
+      <li><p><strong>제작실에서 편집합니다.</strong> 레이어를 선택하고 연필이나 지우개를 올려 결과를 확인합니다. 한 면에만 그리려면 <kbd>Ctrl</kbd>을 누른 채 시작합니다. 프리셋을 편집한 뒤 <kbd>Ctrl</kbd> + <kbd>S</kbd>로 저장합니다.</p></li>
+      <li><p><strong>조립합니다.</strong> 조립 탭에서 <strong>새 스킨</strong>을 누르고 슬롯마다 사용할 프리셋을 고릅니다. 필요하면 <strong>레이어 설정</strong>에서 색상과 겹침을 조정하고 3D로 확인합니다.</p></li>
+      <li><p><strong>조합 스킨을 저장합니다.</strong> <strong>저장하기</strong> 또는 <kbd>Ctrl</kbd> + <kbd>S</kbd>를 누른 뒤 옆의 <strong>저장된 스킨</strong> 목록에서 확인합니다.</p></li>
+      <li><p><strong>사용할 파일을 내보냅니다.</strong> 마인크래프트에 적용할 이미지는 <strong>PNG 저장</strong>으로, 별도로 보관할 편집 프로젝트는 <strong>.skinproj</strong>로 받습니다.</p></li>
     </ol>
-    <div class="check-item"><input type="checkbox"><span>에셋 선택 전 제작실 조작이 잠기는지 확인했다.</span></div>
-    <div class="check-item"><input type="checkbox"><span>새 프리셋 추가 후 빈 레이어 1개가 생기는지 확인했다.</span></div>
-    <div class="check-item"><input type="checkbox"><span>제작실 저장은 선택 에셋을 덮어씌우고, .skinproj 내보내기는 별도 파일을 만드는 차이를 이해했다.</span></div>
-    <div class="check-item"><input type="checkbox"><span>조립 .skinproj와 제작실 .skinproj의 용도가 다르다는 점을 확인했다.</span></div>
+    <label class="check-item"><input type="checkbox"><span>에셋관리에서 모델, 슬롯, 프리셋을 순서대로 골라 열었다.</span></label>
+    <label class="check-item"><input type="checkbox"><span>프리셋과 조합 스킨을 각각 저장하고 미저장 표시가 사라진 것을 확인했다.</span></label>
+    <label class="check-item"><input type="checkbox"><span>마인크래프트에 적용할 PNG를 내보냈다.</span></label>
   </section>
 </main>
 </div>
